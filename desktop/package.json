@@ -1,0 +1,38 @@
+{
+  "name": "meetspace-desktop",
+  "productName": "MeetSpace",
+  "version": "1.0.0",
+  "description": "MeetSpace для Windows: тот же сервис, что и сайт, плюс улучшение картинки и выбор экрана со звуком",
+  "main": "src/main.js",
+  "author": "MeetSpace",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win",
+    "test": "node test/main.test.js"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "ru.meetspace.desktop",
+    "productName": "MeetSpace",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["src/**/*", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "language": "1049"
+    },
+    "protocols": [{ "name": "MeetSpace", "schemes": ["meetspace"] }]
+  }
+}
